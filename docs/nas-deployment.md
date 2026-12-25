@@ -25,6 +25,7 @@ READER_CAMOUFOX_DISABLE=1
 
 ```bash
 docker compose config --quiet
+docker compose pull
 docker compose up -d
 ```
 
@@ -34,9 +35,9 @@ docker compose up -d
 
 ### 镜像身份与升级
 
-默认使用上游 `ghcr.io/hehecat/reader@sha256:29aa3008eb7ba92fb9c0b58d0de97aef8eb684983e4f7b5608aae448b4b19cda`。已通过公开 GHCR manifest 确认包含 linux/amd64，对应本 fork 起点 `db777a2af23b6d626d9146d00a8a22485c7fb09f`；不是自有 fork 的已发布镜像。
+默认使用自有 `ghcr.io/godmiracle/inkstone:latest`。2026-12-26 [构建记录](https://github.com/godmiracle/Inkstone/actions/runs/51845569184) 成功发布 linux/amd64 与 linux/arm64，源提交 `db777a2af23b6d626d9146d00a8a22485c7fb09f`。已匿名访问 GHCR manifest 确认两架构；DXP4800 使用 amd64。
 
-本 fork Actions 已按仓库名生成小写镜像名。未来确认 `ghcr.io/godmiracle/inkstone` 已发布且可拉取后，可在 NAS 私有 `.env` 配置 `READER_IMAGE` 指向该镜像的已验证版本或 digest。未发布前不要切换。固定 digest 不会自行升级；升级前备份，保存原 digest 用于回滚。
+首次验证的多架构镜像 digest 为 `sha256:cbbe6f1ea593f9746c825e5ce39614c0cadbbe3ffeff8488ddb0e144ec4274ea`，其中 AMD64 manifest 为 `sha256:9ab106263fd44b71b5fb45998bf49c308bf62260456b3a47822ac4902351ee60`。需要固定版本或回滚时，私有 `.env` 可填 `READER_IMAGE=ghcr.io/godmiracle/inkstone@sha256:cbbe6f1ea593f9746c825e5ce39614c0cadbbe3ffeff8488ddb0e144ec4274ea`。`latest` 在未来自有镜像构建成功后更新；手动 `docker compose pull && docker compose up -d` 升级，升级前备份数据库并记录现有 digest。固定 digest 不会自行升级。上游旧固定镜像仍可用于相同初始基线的回滚，但不要对升级后的数据库随意降级。
 
 如只需个人低内存阅读，默认关闭可选浏览器组件；依赖浏览器的书源可能不可用。SQLite 连接池默认4，可按并发需求和实测调整，增加连接并不必然降低时延。图片缓存上限512MB指磁盘缓存，并非容器 RSS。不要将项目文档中的最低内存宣传当作 NAS实测。
 

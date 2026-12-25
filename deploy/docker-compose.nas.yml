@@ -1,10 +1,10 @@
 # Inkstone / 绿联 NAS：新项目独立运行，不复用旧 Reader 数据目录。
-# 默认镜像为已核实的上游公开镜像，与本 fork 初始基线一致。
-# 自有镜像确认公开发布后，通过 .env 的 READER_IMAGE 指定版本或 digest。
+# 默认使用已核实可匿名拉取的自有 GHCR 镜像。
+# 支持 .env 的 READER_IMAGE 覆盖标签/digest，用于固定版本或回滚。
 name: inkstone
 services:
   inkstone:
-    image: "${READER_IMAGE:-ghcr.io/hehecat/reader@sha256:29aa3008eb7ba92fb9c0b58d0de97aef8eb684983e4f7b5608aae448b4b19cda}"
+    image: "${READER_IMAGE:-ghcr.io/godmiracle/inkstone:latest}"
     platform: linux/amd64
     container_name: inkstone
     restart: unless-stopped
