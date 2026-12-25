@@ -3,7 +3,9 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-IMAGE="${IMAGE:-ghcr.io/hehecat/reader:latest}"
+IMAGE="${READER_IMAGE:-${IMAGE:-ghcr.io/hehecat/reader:latest}}"
+# 同一镜像用于 compose pull/up 和静态资源导出。
+export READER_IMAGE="$IMAGE"
 OLD_DATA_VOLUME="${OLD_DATA_VOLUME:-}"   # 旧匿名 volume 名(迁移用), 留空则跳过迁移
 
 if ! docker info >/dev/null 2>&1; then

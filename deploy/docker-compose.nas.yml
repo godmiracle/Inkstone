@@ -1,0 +1,34 @@
+# Inkstone / 绿联 NAS：新项目独立运行，不复用旧 Reader 数据目录。
+# 默认使用已核实可匿名拉取的自有 GHCR 镜像。
+# 支持 .env 的 READER_IMAGE 覆盖标签/digest，用于固定版本或回滚。
+name: inkstone
+services:
+  inkstone:
+    image: "${READER_IMAGE:-ghcr.io/godmiracle/inkstone:latest}"
+    platform: linux/amd64
+    container_name: inkstone
+    restart: unless-stopped
+    ports:
+      - "${READER_PORT:-8083}:8080"
+    volumes:
+      - /volume1/docker/inkstone/storage:/storage/storage
+      - /volume1/docker/inkstone/data:/data
+    environment:
+      TZ: Asia/Shanghai
+      READER_SERVER_PORT: "8080"
+      READER_APP_WORKDIR: /storage
+      READER_APP_WEB_ROOT: /app/web-ui/dist
+      READER_APP_MODE: multi
+      READER_APP_SECURE: "true"
+      READER_APP_INVITECODE: "${INKSTONE_INVITE_CODE:?请在 .env 中设置独立强随机邀请码}"
+      READER_APP_USERLIMIT: "${INKSTONE_USER_LIMIT:-1}"
+      READER_APP_MINUSERPASSWORDLENGTH: "12"
+      READER_DB_BACKUP: "1"
+      READER_DB_MAX_CONNECTIONS: "${READER_DB_MAX_CONNECTIONS:-4}"
+      READER_IMAGE_CACHE_MB: "512"
+      READER_HTTP_RETRIES: "1"
+      READER_CAMOUFOX_DISABLE: "${READER_CAMOUFOX_DISABLE:-1}"
+      CAMOUFOX_SOLVER_PREWARM: "0"
+      READER_BROWSER_FIRST: "0"
+      SSRF_ALLOW_PRIVATE: "false"
+      READER_ALLOW_PRIVATE_SOURCE: "false"
