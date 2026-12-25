@@ -1,0 +1,8 @@
+# 仅搭配 docker-compose.nas.yml 使用；在源码仓库 deploy/ 下运行。
+services:
+  inkstone:
+    image: inkstone:local
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    pull_policy: never

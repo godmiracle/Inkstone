@@ -21,12 +21,12 @@ Rust (`axum` + `SQLite`) + React 19 (`frontend-v2` + Tailwind CSS v4) · 单容�
 ### 1. 默认单用户启动（推荐）
 
 ```bash
-git clone https://github.com/hehecat/reader.git
-cd reader/deploy
+git clone https://github.com/godmiracle/Inkstone.git
+cd Inkstone/deploy
 docker compose up -d
 ```
 
-打开 `http://<机器IP>:8080` 即可使用（无需 `.env`）。进入「书源」导入 legado 书源 JSON 或远程订阅（仓库不内置书源）。
+通用 Compose 默认拉取上游公开镜像；自有镜像可通过 `READER_IMAGE` 选择。打开 `http://<机器IP>:8080` 即可使用（无需 `.env`）。进入「书源」导入 legado 书源 JSON 或远程订阅（仓库不内置书源）。
 
 ### 2. 多用户 + 注册邀请码
 
@@ -47,6 +47,14 @@ docker compose up -d
 # 在 deploy/.env 中追加：
 READER_CAMOUFOX_DISABLE=1
 ```
+
+---
+
+## Inkstone · 绿联 NAS 独立部署
+
+本 fork 另提供 [独立 NAS Compose](deploy/docker-compose.nas.yml)，默认启用登录、使用已核实的上游公开镜像固定版本、8080 容器端口映射到可修改的 8098，数据库与本地书均保存在独立 Inkstone 目录。**不要替换或挂载原 Reader 的数据目录。**
+
+配置邀请码、启动方式、自有镜像及源码构建说明见 [NAS 部署指南](docs/nas-deployment.md)。
 
 ---
 

@@ -5,7 +5,7 @@ name: reader
 
 services:
   reader:
-    image: ghcr.io/hehecat/reader:latest
+    image: "${READER_IMAGE:-ghcr.io/hehecat/reader:latest}"
     ports:
       # 容器内固定 8080; 宿主端口可用 .env 的 READER_PORT 覆盖
       - "${READER_PORT:-8080}:8080"
