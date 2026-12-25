@@ -4,7 +4,7 @@
 
 ## 方式 A：直接使用已发布公开镜像（无需构建）
 
-配置文件：`deploy/docker-compose.nas.yml`，可作为新 Docker Compose 项目的完整 YAML。宿主端口默认 8098（未检查目标 NAS 是否空闲；冲突时改 `READER_PORT`），容器固定 8080。
+配置文件：`deploy/docker-compose.nas.yml`，可作为新 Docker Compose 项目的完整 YAML。宿主端口默认 8083（未检查目标 NAS 是否空闲；冲突时改 `READER_PORT`），容器固定 8080。
 
 在 NAS 创建新项目目录 `/volume1/docker/inkstone`；将配置文件复制为该目录下的 `docker-compose.yml`。新建同目录的 `.env`，自行生成随机邀请码。例如在本地终端运行：
 
@@ -16,7 +16,7 @@ openssl rand -hex 24
 
 ```dotenv
 INKSTONE_INVITE_CODE=替换为你自己生成的随机值
-READER_PORT=8098
+READER_PORT=8083
 INKSTONE_USER_LIMIT=1
 READER_CAMOUFOX_DISABLE=1
 ```
@@ -28,7 +28,7 @@ docker compose config --quiet
 docker compose up -d
 ```
 
-在可信局域网访问 `http://NAS地址:8098`，选择「初入注册」，输入自行设置的用户名、至少12位的独立强密码及上述邀请码。空数据库的首个注册用户即管理员（[源码](../backend/src/api/auth.rs#L93-L165)）；默认仅允许1个用户。登录后如需本地导入或 WebDAV，按需在用户管理中给该账号开启相关权限（上游默认关闭）。如需家庭成员多个账号，明确提高 `INKSTONE_USER_LIMIT`，重新部署。公网反代需使用 HTTPS，并应在开启外部访问前完成首位管理员注册；不公开邀请码、保留默认私网访问限制。
+在可信局域网访问 `http://NAS地址:8083`，选择「初入注册」，输入自行设置的用户名、至少12位的独立强密码及上述邀请码。空数据库的首个注册用户即管理员（[源码](../backend/src/api/auth.rs#L93-L165)）；默认仅允许1个用户。登录后如需本地导入或 WebDAV，按需在用户管理中给该账号开启相关权限（上游默认关闭）。如需家庭成员多个账号，明确提高 `INKSTONE_USER_LIMIT`，重新部署。公网反代需使用 HTTPS，并应在开启外部访问前完成首位管理员注册；不公开邀请码、保留默认私网访问限制。
 
 本版本实际鉴权使用账号管理员身份，不需要旧 JVM 版的 `READER_APP_SECUREKEY` 管理密码。单用户免登录模式不推荐公网部署；如明确只在可信 LAN 使用，可将 `READER_APP_MODE` 改为 `single`、`READER_APP_SECURE` 改为 `"false"` 并删除邀请码环境项。切换安全模式前先备份，已有多用户书架不会自动切换命名空间。
 

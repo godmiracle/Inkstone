@@ -9,7 +9,7 @@ services:
     container_name: inkstone
     restart: unless-stopped
     ports:
-      - "${READER_PORT:-8098}:8080"
+      - "${READER_PORT:-8083}:8080"
     volumes:
       - /volume1/docker/inkstone/storage:/storage/storage
       - /volume1/docker/inkstone/data:/data
